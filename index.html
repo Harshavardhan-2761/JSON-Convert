@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI HTML Converter - JSON/Text to Beautiful HTML</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>AI HTML Converter</span>
+                </div>
+                <p class="tagline">Transform JSON &amp; Text into Beautiful HTML</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="json-tab">
+                <i class="fas fa-brackets-curly"></i>
+                JSON to HTML
+            </button>
+            <button class="tab-btn" data-tab="text-tab">
+                <i class="fas fa-file-lines"></i>
+                Text to HTML
+            </button>
+            <button class="tab-btn" data-tab="editor-tab">
+                <i class="fas fa-edit"></i>
+                HTML Editor
+            </button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="tab-content">
+            <!-- JSON to HTML Tab -->
+            <div id="json-tab" class="tab-pane active">
+                <div class="converter-section">
+                    <div class="input-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-file-code"></i> JSON Input</h2>
+                            <div class="button-group">
+                                <button class="btn btn-secondary" id="load-sample-json" title="Load sample JSON data">
+                                    <i class="fas fa-lightbulb"></i> Load Sample
+                                </button>
+                                <button class="btn btn-secondary" id="clear-json" title="Clear input">
+                                    <i class="fas fa-trash"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="json-input" class="code-textarea" placeholder="Paste your JSON here..." spellcheck="false"></textarea>
+                        <button class="btn btn-primary btn-convert" id="convert-json">
+                            <i class="fas fa-wand-magic-sparkles"></i> Convert to HTML
+                        </button>
+                    </div>
+                    <div class="output-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-browser"></i> HTML Output</h2>
+                            <div class="button-group">
+                                <button class="btn btn-secondary" id="copy-json-output" title="Copy to clipboard">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                                <button class="btn btn-secondary" id="preview-json-output" title="Preview in new window">
+                                    <i class="fas fa-external-link"></i> Preview
+                                </button>
+                                <button class="btn btn-success" id="download-json-html" title="Download as HTML">
+                                    <i class="fas fa-download"></i> HTML
+                                </button>
+                                <button class="btn btn-success" id="download-json-jsp" title="Download as JSP">
+                                    <i class="fas fa-download"></i> JSP
+                                </button>
+                            </div>
+                        </div>
+                        <div id="json-output" class="output-display">
+                            <div class="placeholder">
+                                <i class="fas fa-sparkles"></i>
+                                <p>Your beautiful HTML will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text to HTML Tab -->
+            <div id="text-tab" class="tab-pane">
+                <div class="converter-section">
+                    <div class="input-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-align-left"></i> Text Input</h2>
+                            <div class="button-group">
+                                <button class="btn btn-secondary" id="load-sample-text" title="Load sample text">
+                                    <i class="fas fa-lightbulb"></i> Load Sample
+                                </button>
+                                <button class="btn btn-secondary" id="clear-text" title="Clear input">
+                                    <i class="fas fa-trash"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="text-input" class="code-textarea" placeholder="Paste your text here..." spellcheck="false"></textarea>
+                        <div class="conversion-options">
+                            <label class="option-label">
+                                <i class="fas fa-sliders"></i> Conversion Type:
+                            </label>
+                            <select id="text-conversion-type" class="form-select">
+                                <option value="auto">Auto-detect (Lists &amp; Headings)</option>
+                                <option value="paragraphs">Paragraph tags only</option>
+                                <option value="paragraphs-breaks">Paragraphs + Line breaks</option>
+                                <option value="breaks">Line breaks only</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary btn-convert" id="convert-text">
+                            <i class="fas fa-wand-magic-sparkles"></i> Convert to HTML
+                        </button>
+                    </div>
+                    <div class="output-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-browser"></i> HTML Output</h2>
+                            <div class="button-group">
+                                <button class="btn btn-secondary" id="copy-text-output" title="Copy to clipboard">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                                <button class="btn btn-secondary" id="preview-text-output" title="Preview in new window">
+                                    <i class="fas fa-external-link"></i> Preview
+                                </button>
+                                <button class="btn btn-success" id="download-text-html" title="Download as HTML">
+                                    <i class="fas fa-download"></i> HTML
+                                </button>
+                                <button class="btn btn-success" id="download-text-jsp" title="Download as JSP">
+                                    <i class="fas fa-download"></i> JSP
+                                </button>
+                            </div>
+                        </div>
+                        <div id="text-output" class="output-display">
+                            <div class="placeholder">
+                                <i class="fas fa-sparkles"></i>
+                                <p>Your converted HTML will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HTML Editor Tab -->
+            <div id="editor-tab" class="tab-pane">
+                <div class="editor-section">
+                    <div class="editor-panel">
+                        <div class="section-header">
+                            <h2><i class="fas fa-code"></i> HTML/CSS Editor</h2>
+                            <div class="button-group">
+                                <select id="template-select" class="form-select">
+                                    <option value="">Choose Template...</option>
+                                    <option value="business-card">Business Card</option>
+                                    <option value="portfolio">Portfolio Page</option>
+                                    <option value="blog-post">Blog Post</option>
+                                    <option value="landing-page">Landing Page</option>
+                                </select>
+                            </div>
+                        </div>
+                        <textarea id="html-editor" class="code-textarea editor-textarea" placeholder="Enter your HTML and CSS code here..." spellcheck="false"></textarea>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" id="clear-editor" title="Clear editor">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                            <button class="btn btn-primary" id="update-preview" title="Update live preview">
+                                <i class="fas fa-sync"></i> Update Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="preview-panel">
+                        <div class="section-header">
+                            <h2><i class="fas fa-eye"></i> Live Preview</h2>
+                            <div class="button-group">
+                                <button class="btn btn-secondary" id="copy-editor-output" title="Copy code">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                                <button class="btn btn-secondary" id="preview-editor-output" title="Open in new window">
+                                    <i class="fas fa-external-link"></i> Preview
+                                </button>
+                                <button class="btn btn-success" id="download-editor-html" title="Download as HTML">
+                                    <i class="fas fa-download"></i> HTML
+                                </button>
+                                <button class="btn btn-success" id="download-editor-jsp" title="Download as JSP">
+                                    <i class="fas fa-download"></i> JSP
+                                </button>
+                            </div>
+                        </div>
+                        <div id="preview-frame" class="preview-container">
+                            <div class="placeholder">
+                                <i class="fas fa-eye"></i>
+                                <p>Live preview will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p><i class="fas fa-info-circle"></i> Deploy this app to any cloud platform for global access</p>
+            <p class="footer-note">Supports HTML &amp; JSP export • Real-time editing • Beautiful styling included</p>
+        </footer>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
